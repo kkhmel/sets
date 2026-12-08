@@ -17,7 +17,7 @@ This library combines **idiomatic Go design** with **practical functionality** t
 
 **Follows standard library conventions.** The API mirrors the design of [`maps`](https://pkg.go.dev/maps) and [`slices`](https://pkg.go.dev/slices) — composable functions that each do one thing well, consistent naming, variadic parameters where they make sense. No method chaining or fluent APIs.
 
-**Comprehensive.** ~30 functions covering set theory, functional programming, and iterators.
+**Comprehensive.** 35+ functions covering set theory, functional programming, and iterators.
 
 **Robust.** Read-only functions gracefully handle nil sets, consistent with how the standard library's `maps` and `slices` packages treat nil inputs. Pre-allocated capacity for optimal performance.
 
@@ -106,7 +106,7 @@ The library is designed for maximum performance through several key principles:
 **Core Performance Principles:**
 
 - **Zero-cost abstraction:** Leverages Go's highly-optimized map implementation directly
-- **Zero-byte values:** Uses `struct{}` as map value (0 bytes per element) for minimal memory footprint
+- **Zero-size values:** Uses `struct{}` as map value for minimal memory footprint
 - **Smart pre-allocation:** Set operations pre-allocate capacity based on input sizes to minimize reallocation
 - **Inlining-friendly:** Simple functions are designed to be inlined by the compiler
 

@@ -21,7 +21,7 @@
 // Package sets provides a high-performance, idiomatic Set library for Go that follows
 // the same design principles as the standard library's maps and slices packages.
 //
-// The library provides ~30 functions covering:
+// The library provides 35+ functions covering:
 //   - Set theory operations (Union, Intersection, Difference, etc.)
 //   - Functional programming (Map, Filter, Reduce)
 //   - Predicates and comparisons (Equal, Subset, Contains, etc.)

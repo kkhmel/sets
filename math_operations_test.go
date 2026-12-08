@@ -213,6 +213,18 @@ func TestDifference(t *testing.T) {
 			want:        New[int](0),
 		},
 		{
+			name:        "multiple small subtrahends",
+			minuend:     From(1, 2, 3, 4, 5, 6, 7, 8, 9, 10),
+			subtrahends: []Set[int]{From(1), From(10)},
+			want:        From(2, 3, 4, 5, 6, 7, 8, 9),
+		},
+		{
+			name:        "multiple large subtrahends",
+			minuend:     From(1, 2, 3),
+			subtrahends: []Set[int]{From(2, 4, 5, 6), From(3, 7, 8, 9)},
+			want:        From(1),
+		},
+		{
 			name:        "complex",
 			minuend:     From(1, 2, 3, 4, 5),
 			subtrahends: []Set[int]{From(1, 2), nil, From(1, 2), nil, From(4), From(6, 7)},
