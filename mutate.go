@@ -63,7 +63,7 @@ func Replace[S ~map[E]struct{}, E comparable](s S, old, new E) { //nolint:revive
 // ReplaceFunc replaces each element e in s with f(e).
 // Since f may map multiple elements to the same value, the resulting set may be smaller.
 //
-// Time complexity: O(len(s)). Space complexity: O(1).
+// Time complexity: O(len(s)). Space complexity: O(len(s)).
 func ReplaceFunc[S ~map[E]struct{}, E comparable](s S, f func(E) E) {
 	keys := make([]E, 0, len(s))
 	for e := range s {

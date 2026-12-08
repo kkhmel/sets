@@ -41,3 +41,12 @@ func BenchmarkSubset_disjoint(b *testing.B) {
 		sets.Subset(subset, superset)
 	}
 }
+
+func BenchmarkSubset_properSuperset(b *testing.B) {
+	superset := NewRandSet(Size1K)
+	subset := sets.Clone(superset)
+	sets.Insert(subset, -1)
+	for b.Loop() {
+		sets.Subset(subset, superset)
+	}
+}

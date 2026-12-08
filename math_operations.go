@@ -88,7 +88,7 @@ elementsLoop:
 
 // Difference returns a new set containing elements that are in the minuend but not in any of the subtrahends.
 //
-// Time complexity: O(len(minuend) + S). Space complexity: O(len(minuend)). S is the sum of subtrahend sizes.
+// Time complexity: O(len(minuend) + S). Space complexity: O(len(minuend) + S). S is the sum of subtrahend sizes.
 func Difference[S ~map[E]struct{}, E comparable](minuend S, subtrahends ...S) Set[E] {
 	if len(minuend) == 0 {
 		return New[E](0)
@@ -115,6 +115,24 @@ func Difference[S ~map[E]struct{}, E comparable](minuend S, subtrahends ...S) Se
 		combinedMaxSize += len(subtrahend)
 	}
 
+	r := New[E](len(minuend))
+
+	// Checking each element against every subtrahend takes up to len(subtrahends) lookups per element.
+	// Combining the subtrahends first takes one insertion per their element, but leaves a single lookup per element.
+	// Combine only when that saves more lookups than it adds insertions.
+	if len(minuend)*(len(subtrahends)-1) <= combinedMaxSize {
+	elementsLoop:
+		for e := range minuend {
+			for _, s := range subtrahends {
+				if _, ok := s[e]; ok {
+					continue elementsLoop
+				}
+			}
+			r[e] = struct{}{}
+		}
+		return r
+	}
+
 	combined := New[E](combinedMaxSize)
 	for _, s := range subtrahends {
 		for e := range s {
@@ -122,7 +140,6 @@ func Difference[S ~map[E]struct{}, E comparable](minuend S, subtrahends ...S) Se
 		}
 	}
 
-	r := New[E](len(minuend))
 	for e := range minuend {
 		if _, ok := combined[e]; !ok {
 			r[e] = struct{}{}

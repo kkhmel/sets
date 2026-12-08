@@ -58,3 +58,21 @@ func BenchmarkDifference_disjoint(b *testing.B) {
 		sets.Difference(set1, set2)
 	}
 }
+
+func BenchmarkDifference_smallSubtrahends(b *testing.B) {
+	set1 := NewRandSet(Size1K)
+	set2 := NewRandSet(Size10)
+	set3 := NewRandSet(Size10)
+	for b.Loop() {
+		sets.Difference(set1, set2, set3)
+	}
+}
+
+func BenchmarkDifference_largeSubtrahends(b *testing.B) {
+	set1 := NewRandSet(Size10)
+	set2 := NewRandSet(Size1K)
+	set3 := NewRandSet(Size1K)
+	for b.Loop() {
+		sets.Difference(set1, set2, set3)
+	}
+}

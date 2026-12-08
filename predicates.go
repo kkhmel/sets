@@ -123,10 +123,7 @@ func Overlaps[S ~map[E]struct{}, E comparable](s1 S, s2 S) bool {
 //
 // Time complexity: O(len(subset)). Space complexity: O(1).
 func Subset[S1, S2 ~map[E]struct{}, E comparable](subset S1, superset S2) bool {
-	if len(subset) == 0 {
-		return true
-	}
-	if len(superset) == 0 {
+	if len(subset) > len(superset) {
 		return false
 	}
 	for e := range subset {

@@ -71,10 +71,14 @@ func Chunk[S ~map[E]struct{}, E comparable](s S, n int) iter.Seq[S] {
 	}
 
 	return func(yield func(S) bool) {
-		chunk := make(S, n)
+		var chunk S
 		cnt := 0
+		left := len(s)
 
 		for e := range s {
+			if cnt == 0 {
+				chunk = make(S, min(n, left))
+			}
 			chunk[e] = struct{}{}
 			cnt++
 
@@ -82,8 +86,8 @@ func Chunk[S ~map[E]struct{}, E comparable](s S, n int) iter.Seq[S] {
 				if !yield(chunk) {
 					return
 				}
-				chunk = make(S, n)
 				cnt = 0
+				left -= n
 			}
 		}
 

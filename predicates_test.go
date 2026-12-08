@@ -564,6 +564,12 @@ func TestSubset(t *testing.T) {
 			want:     true,
 		},
 		{
+			name:     "proper superset",
+			subset:   From(1, 2, 3),
+			superset: From(1, 2),
+			want:     false,
+		},
+		{
 			name:     "partial overlap",
 			subset:   From(1, 2, 3),
 			superset: From(2, 3, 4),
